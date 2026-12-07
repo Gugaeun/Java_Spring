@@ -1,0 +1,9 @@
+.gradle/
+build/
+.idea/
+*.iml
+out/
+node_modules/
+dist/
+# 교수님 참고용 프로젝트(별도 저장소)
+downloaded/

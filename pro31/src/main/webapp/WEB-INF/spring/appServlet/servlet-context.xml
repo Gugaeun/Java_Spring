@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:mvc="http://www.springframework.org/schema/mvc"
+       xmlns:beans="http://www.springframework.org/schema/beans"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd http://www.springframework.org/schema/mvc http://www.springframework.org/schema/mvc/spring-mvc.xsd http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd">
+
+    <mvc:annotation-driven />
+
+    <!-- /resources 폴더의 HTML, 자바스크립트, 이미지들을 읽어 들이도록 설정 -->
+    <mvc:resources mapping="/resources/**" location="/resources/" />
+
+    <!-- 타일즈 기능 설정 -->
+    <beans:bean id="tilesConfigurer" class="org.springframework.web.servlet.view.tiles2.TilesConfigurer">
+        <beans:property name="definitions">
+            <beans:list>
+                <beans:value>classpath:tiles/*.xml</beans:value>
+            </beans:list>
+        </beans:property>
+        <beans:property name="preparerFactoryClass"
+                        value="org.springframework.web.servlet.view.tiles2.SpringBeanPreparerFactory"/>
+    </beans:bean>
+    <beans:bean id="viewResolver" class="org.springframework.web.servlet.view.UrlBasedViewResolver">
+        <beans:property name="viewClass" value="org.springframework.web.servlet.view.tiles2.TilesView"/>
+    </beans:bean>
+
+    <!-- 2단계와 3단계 요청에 대해 인터셉터를 설정 -->
+    <mvc:interceptors>
+        <mvc:interceptor>
+            <mvc:mapping path="/*/*.do"/>
+            <mvc:mapping path="/*/*/*.do"/>
+            <beans:bean class="com.bookshop01.common.interceptor.ViewNameInterceptor" />
+        </mvc:interceptor>
+    </mvc:interceptors>
+
+    <!-- 멀티파트 뷰리졸버 설정 -->
+    <beans:bean id="multipartResolver" class="org.springframework.web.multipart.commons.CommonsMultipartResolver">
+        <beans:property name="maxUploadSize" value="52428800" />
+        <beans:property name="maxInMemorySize" value="1000000" />
+        <beans:property name="defaultEncoding" value="utf-8" />
+    </beans:bean>
+
+    <context:component-scan base-package="com.bookshop01" />
+</beans>

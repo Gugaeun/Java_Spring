@@ -1,0 +1,16 @@
+CREATE TABLE tb_user (
+    user_id VARCHAR2(50) PRIMARY KEY,
+    user_password VARCHAR2(100) NOT NULL,
+    user_name VARCHAR2(100) NOT NULL,
+    user_auth VARCHAR2(20) DEFAULT 'USER',
+    reg_date TIMESTAMP DEFAULT SYSTIMESTAMP,
+    mod_date TIMESTAMP DEFAULT SYSTIMESTAMP
+);
+
+CREATE OR REPLACE TRIGGER trg_tb_user_update
+    BEFORE UPDATE ON tb_user
+    FOR EACH ROW
+BEGIN
+    :NEW.mod_date := SYSTIMESTAMP;
+END;
+/

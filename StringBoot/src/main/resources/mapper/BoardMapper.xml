@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="kopo.aisw.springboot_basic.mapper.BoardMapper">
+    <insert id="save" parameterType="Board">
+        INSERT INTO tb_board (title, content, user_id)
+        VALUES (#{title}, #{content}, #{userId})
+    </insert>
+    <select id="findById" parameterType="Long" resultType="Board">
+        SELECT * FROM tb_board WHERE board_id = #{boardId}
+    </select>
+    <select id="findAll" resultType="Board">
+        SELECT * FROM tb_board ORDER BY board_id DESC
+    </select>
+    <update id="update" parameterType="Board">
+        UPDATE tb_board SET title = #{title}, content = #{content}
+        WHERE board_id = #{boardId}
+    </update>
+    <delete id="delete" parameterType="Long">
+        DELETE FROM tb_board WHERE board_id = #{boardId}
+    </delete>
+    <update id="updateViewCount" parameterType="Long">
+        UPDATE tb_board SET view_count = view_count + 1 WHERE board_id = #{boardId}
+    </update>
+    <sql id="criteria">
+        <trim prefix="WHERE (" suffix=")" prefixOverrides="OR">
+            <foreach item="type" collection="typeArr">
+                <trim prefix="OR">
+                    <choose>
+                        <when test="type == 'T'.toString()">title LIKE '%' || #{keyword} || '%'</when>
+                        <when test="type == 'C'.toString()">content LIKE '%' || #{keyword} || '%'</when>
+                        <when test="type == 'W'.toString()">user_id LIKE '%' || #{keyword} || '%'</when>
+                    </choose>
+                </trim>
+            </foreach>
+        </trim>
+    </sql>
+    <select id="getListWithPaging" parameterType="Criteria" resultType="Board">
+        SELECT * FROM (
+            SELECT ROWNUM num, board.* FROM (
+                SELECT * FROM tb_board
+                <if test="type != null and keyword != null"><include refid="criteria"/></if>
+                ORDER BY board_id DESC
+            ) board
+            WHERE ROWNUM &lt;= #{offset} + #{amount}
+        ) WHERE num &gt; #{offset}
+    </select>
+    <select id="getTotalCount" parameterType="Criteria" resultType="int">
+        SELECT COUNT(*) FROM tb_board
+        <if test="type != null and keyword != null"><include refid="criteria"/></if>
+    </select>
+</mapper>

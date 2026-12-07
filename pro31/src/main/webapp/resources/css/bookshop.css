@@ -1,0 +1,35 @@
+body { margin: 0; font-family: "Malgun Gothic", sans-serif; font-size: 13px; }
+a { color: #333; text-decoration: none; }
+#wrap { width: 1100px; margin: 0 auto; position: relative; }
+#header { position: relative; height: 110px; }
+#logo h1 { margin: 10px 0; color: #1a4d8f; }
+#head_link { position: absolute; top: 5px; right: 0; }
+#head_link ul { list-style: none; margin: 0; padding: 0; }
+#head_link li { display: inline-block; padding: 0 8px; border-right: 1px solid #ccc; }
+#head_link li.no_line { border-right: 0; }
+#search { position: absolute; top: 55px; right: 0; }
+.main_input { width: 300px; height: 24px; border: 2px solid #1a4d8f; }
+.btn1 { height: 30px; background: #1a4d8f; color: #fff; border: 0; padding: 0 12px; }
+#suggest { display: none; position: absolute; width: 300px; background: #fff; border: 1px solid #bcd; z-index: 10; }
+#suggestList { padding: 4px; max-height: 240px; overflow-y: auto; }
+#container { overflow: hidden; }
+#side { float: left; width: 180px; }
+#side ul { list-style: none; padding-left: 8px; }
+#body { float: left; width: 780px; }
+#quick { float: right; width: 120px; }
+#sticky { background: #6c3; padding: 8px; color: #fff; }
+#sticky a { color: #fff; }
+#sticky ul { list-style: none; padding: 0; }
+#sticky .recent { background: #fff; color: #333; text-align: center; padding: 6px; }
+#sticky .recent a { color: #333; }
+#footer { clear: both; text-align: center; padding: 20px; color: #777; }
+.main_book { overflow: hidden; margin-bottom: 20px; }
+.main_book h3 { border-bottom: 1px solid #ccc; }
+.book { position: relative; float: left; width: 180px; height: 220px; text-align: center; }
+.book .link { position: absolute; left: 30px; top: 0; width: 121px; height: 154px; }
+.book .title { font-size: 12px; }
+.book .price { color: #666; }
+.clear { clear: both; }
+.tabs { list-style: none; padding: 0; overflow: hidden; }
+.tabs li { float: left; margin-right: 6px; }
+.tab_content { padding: 8px 0; }

@@ -1,0 +1,29 @@
+-- 기존 tb_user 테이블 생성 후 실행하세요.
+CREATE SEQUENCE board_seq START WITH 1 INCREMENT BY 1 NOCACHE NOCYCLE;
+
+CREATE TABLE tb_board (
+    board_id NUMBER PRIMARY KEY,
+    title VARCHAR2(200) NOT NULL,
+    content CLOB NOT NULL,
+    user_id VARCHAR2(50) NOT NULL,
+    view_count NUMBER DEFAULT 0,
+    reg_date TIMESTAMP DEFAULT SYSTIMESTAMP,
+    mod_date TIMESTAMP DEFAULT SYSTIMESTAMP,
+    CONSTRAINT fk_board_user FOREIGN KEY (user_id) REFERENCES tb_user(user_id)
+);
+
+CREATE OR REPLACE TRIGGER trg_board_insert
+BEFORE INSERT ON tb_board
+FOR EACH ROW
+BEGIN
+    SELECT board_seq.NEXTVAL INTO :NEW.board_id FROM DUAL;
+END;
+/
+
+CREATE OR REPLACE TRIGGER trg_board_update
+BEFORE UPDATE ON tb_board
+FOR EACH ROW
+BEGIN
+    :NEW.mod_date := SYSTIMESTAMP;
+END;
+/

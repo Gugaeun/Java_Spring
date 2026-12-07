@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+    <typeAliases>
+        <typeAlias type="com.bookshop01.goods.vo.GoodsVO" alias="goodsVO" />
+        <typeAlias type="com.bookshop01.goods.vo.ImageFileVO" alias="imageFileVO" />
+        <typeAlias type="com.bookshop01.member.vo.MemberVO" alias="memberVO" />
+        <typeAlias type="com.bookshop01.cart.vo.CartVO" alias="cartVO" />
+        <typeAlias type="com.bookshop01.order.vo.OrderVO" alias="orderVO" />
+        <!-- 이전 pro30 의 board.xml 이 남아 있어 유지 (board.xml 삭제 시 함께 제거) -->
+        <typeAlias type="com.myspring.pro30.board.vo.ArticleVO" alias="articleVO" />
+        <typeAlias type="com.myspring.pro30.board.vo.ImageVO" alias="imageVO" />
+    </typeAliases>
+</configuration>
