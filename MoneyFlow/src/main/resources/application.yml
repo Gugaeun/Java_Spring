@@ -17,6 +17,11 @@ spring:
       schema-locations: classpath:schema.sql
       data-locations: classpath:data.sql
 
+moneyflow:
+  jwt:
+    # 운영/배포 시에는 반드시 환경변수 JWT_SECRET으로 덮어쓰세요. (기본값은 로컬 실습용)
+    secret: ${JWT_SECRET:local-dev-only-secret-change-me-in-production-0123456789}
+
 mybatis:
   mapper-locations: classpath:mapper/**/*.xml
   type-aliases-package: com.moneyflow.domain
