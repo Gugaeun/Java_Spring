@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.moneyflow.domain.settings.mapper.SettingsMapper">
+
+    <!-- 있으면 수정, 없으면 등록 (Upsert) -->
+    <insert id="upsertBudget">
+        INSERT INTO budgets (user_id, year_month, target_amount)
+        VALUES (#{userId}, #{yearMonth}, #{targetAmount})
+        ON DUPLICATE KEY UPDATE target_amount = VALUES(target_amount)
+    </insert>
+
+    <select id="findCategories" resultType="map">
+        SELECT id AS "id", name AS "name", type AS "type", color_code AS "colorCode"
+        FROM categories WHERE user_id = #{userId} ORDER BY id
+    </select>
+
+    <insert id="insertCategory">
+        INSERT INTO categories (user_id, name, type, color_code) VALUES (#{userId}, #{name}, #{type}, #{colorCode})
+    </insert>
+
+    <delete id="deleteCategory">
+        DELETE FROM categories WHERE id = #{id} AND user_id = #{userId}
+    </delete>
+
+    <select id="findPaymentMethods" resultType="map">
+        SELECT id AS "id", name AS "name", type AS "type", is_active AS "isActive"
+        FROM payment_methods WHERE user_id = #{userId} ORDER BY id
+    </select>
+
+    <insert id="insertPaymentMethod">
+        INSERT INTO payment_methods (user_id, name, type, is_active) VALUES (#{userId}, #{name}, #{type}, TRUE)
+    </insert>
+
+    <!-- 물리 삭제 대신 활성화 상태 반전 -->
+    <update id="togglePaymentMethod">
+        UPDATE payment_methods SET is_active = NOT is_active WHERE id = #{id} AND user_id = #{userId}
+    </update>
+
+</mapper>

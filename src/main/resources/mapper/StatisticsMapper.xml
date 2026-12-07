@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.moneyflow.domain.statistics.mapper.StatisticsMapper">
+
+    <!-- 1. 월간 요약 KPI 및 목표 예산 조회 -->
+    <select id="findMonthlySummary" resultType="map">
+        SELECT
+            COALESCE(SUM(CASE WHEN t.type = 'INCOME' THEN t.amount ELSE 0 END), 0) AS "totalIncome",
+            COALESCE(SUM(CASE WHEN t.type = 'EXPENSE' THEN t.amount ELSE 0 END), 0) AS "totalExpense",
+            COALESCE((SELECT target_amount FROM budgets WHERE user_id = #{userId} AND year_month = #{yearMonth}), 0) AS "targetBudget"
+        FROM transactions t
+        WHERE t.user_id = #{userId}
+          AND t.transaction_date BETWEEN #{startDate} AND #{endDate}
+    </select>
+
+    <!-- 2. 월간 캘린더 일자별 수입/지출 합계 -->
+    <select id="findDailyCalendar" resultType="map">
+        SELECT
+            CAST(t.transaction_date AS VARCHAR) AS "date",
+            COALESCE(SUM(CASE WHEN t.type = 'INCOME' THEN t.amount ELSE 0 END), 0) AS "income",
+            COALESCE(SUM(CASE WHEN t.type = 'EXPENSE' THEN t.amount ELSE 0 END), 0) AS "expense"
+        FROM transactions t
+        WHERE t.user_id = #{userId}
+          AND t.transaction_date BETWEEN #{startDate} AND #{endDate}
+        GROUP BY t.transaction_date
+        ORDER BY t.transaction_date
+    </select>
+
+    <!-- 3. 카테고리별 비중 및 순위 (삭제된 카테고리는 '미분류'로 합산) -->
+    <select id="findCategoryBreakdown" resultType="map">
+        SELECT
+            COALESCE(c.name, '미분류') AS "name",
+            COALESCE(c.color_code, '#9CA3AF') AS "color",
+            SUM(t.amount) AS "value"
+        FROM transactions t
+        LEFT JOIN categories c ON t.category_id = c.id
+        WHERE t.user_id = #{userId}
+          AND t.type = #{type}
+          AND t.transaction_date BETWEEN #{startDate} AND #{endDate}
+        GROUP BY COALESCE(c.name, '미분류'), COALESCE(c.color_code, '#9CA3AF')
+        ORDER BY "value" DESC
+    </select>
+
+    <!-- 4. 최근 6개월 수입/지출 추이 -->
+    <select id="findSixMonthTrends" resultType="map">
+        SELECT
+            FORMATDATETIME(t.transaction_date, 'yyyy-MM') AS "ym",
+            COALESCE(SUM(CASE WHEN t.type = 'INCOME' THEN t.amount ELSE 0 END), 0) AS "income",
+            COALESCE(SUM(CASE WHEN t.type = 'EXPENSE' THEN t.amount ELSE 0 END), 0) AS "expense"
+        FROM transactions t
+        WHERE t.user_id = #{userId}
+          AND t.transaction_date BETWEEN #{startDate} AND #{endDate}
+        GROUP BY FORMATDATETIME(t.transaction_date, 'yyyy-MM')
+        ORDER BY "ym" ASC
+    </select>
+
+</mapper>

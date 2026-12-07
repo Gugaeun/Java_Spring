@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.moneyflow.domain.auth.mapper.AuthMapper">
+
+    <select id="findByEmail" resultType="com.moneyflow.domain.auth.dto.AuthDto$UserRecord">
+        SELECT id, email, password, nickname FROM users WHERE email = #{email}
+    </select>
+
+    <insert id="insertUser" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO users (email, password, nickname)
+        VALUES (#{email}, #{password}, #{nickname})
+    </insert>
+
+    <!-- 회원가입 시 기본 카테고리 자동 생성 -->
+    <insert id="insertDefaultCategories">
+        INSERT INTO categories (user_id, name, type, color_code, icon) VALUES
+        (#{userId}, '식비', 'EXPENSE', '#EF4444', 'utensils'),
+        (#{userId}, '교통', 'EXPENSE', '#3B82F6', 'bus'),
+        (#{userId}, '쇼핑', 'EXPENSE', '#8B5CF6', 'shopping-bag'),
+        (#{userId}, '급여', 'INCOME', '#10B981', 'wallet');
+    </insert>
+
+    <!-- 회원가입 시 기본 현금 결제수단 자동 생성 -->
+    <insert id="insertDefaultPaymentMethod">
+        INSERT INTO payment_methods (user_id, name, type, is_active)
+        VALUES (#{userId}, '현금', 'CASH', TRUE);
+    </insert>
+
+</mapper>
