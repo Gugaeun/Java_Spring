@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="MoneyFlow (MySQL)" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.demo2.Demo2Application" />
+    <module name="demo2" />
+    <option name="PROGRAM_PARAMETERS" value="--spring.profiles.active=mysql" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

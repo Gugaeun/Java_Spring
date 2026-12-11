@@ -12,6 +12,7 @@ dist/
 
 # 교수님 참고용 프로젝트(별도 저장소)
 MoneyFlow/downloaded/
+MoneyFlow2/
 
 # 유지: Maven 래퍼
 !.mvn/wrapper/maven-wrapper.jar

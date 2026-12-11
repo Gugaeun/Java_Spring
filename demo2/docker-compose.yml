@@ -1,0 +1,22 @@
+# MySQL 8.0 을 Docker로 바로 띄우는 설정 (Docker Desktop 이 설치된 경우)
+#   시작: docker compose up -d
+#   종료: docker compose down        (데이터는 볼륨에 남아요)
+# 아래 계정·비밀번호는 실습용 기본값이에요. application-mysql.yml 과 같아야 해요.
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: moneyflow-mysql
+    environment:
+      MYSQL_DATABASE: moneyflow
+      MYSQL_USER: moneyflow
+      MYSQL_PASSWORD: moneyflow1234
+      MYSQL_ROOT_PASSWORD: root1234
+      TZ: Asia/Seoul
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3306:3306"
+    volumes:
+      - moneyflow-mysql-data:/var/lib/mysql
+
+volumes:
+  moneyflow-mysql-data:
